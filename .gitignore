@@ -1,0 +1,13 @@
+node_modules/
+.env
+*.env
+!*.env.example
+*.dump
+*.sql.gz
+respaldos/
+certs/
+*.pem
+*.key
+*.crt
+*.log
+.DS_Store

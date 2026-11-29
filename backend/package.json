@@ -1,0 +1,29 @@
+{
+  "name": "siget-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIGET - Sistema Integral de Gestión de Existencias y Trazabilidad (Tornillería El Tornillo Maestro)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18.19"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrar": "node src/cli/migrar.js",
+    "crear-usuario": "node src/cli/crear-usuario.js",
+    "sembrar": "node src/cli/sembrar.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1"
+  }
+}
