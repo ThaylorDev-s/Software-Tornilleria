@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SIGET">
+  <rect width="512" height="512" rx="96" fill="#151b24"/>
+  <polygon points="256,72 415,164 415,348 256,440 97,348 97,164" fill="#d99a1e"/>
+  <polygon points="256,104 387,180 387,332 256,408 125,332 125,180" fill="none" stroke="#a8740c" stroke-width="10"/>
+  <circle cx="256" cy="256" r="88" fill="#151b24"/>
+  <circle cx="256" cy="256" r="88" fill="none" stroke="#2c3645" stroke-width="14" stroke-dasharray="18 14"/>
+</svg>
