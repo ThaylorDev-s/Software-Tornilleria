@@ -1,0 +1,17 @@
+# =====================================================================
+# SIGET · programación de respaldos con cron
+# Ubicación en el servidor: /etc/cron.d/siget-respaldo  (propietario root, permisos 644)
+#
+# Formato: minuto hora día-del-mes mes día-de-la-semana usuario comando
+# =====================================================================
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Respaldo diario a las 02:00
+0 2 * * * root /opt/siget/deploy/scripts/respaldo.sh >/dev/null 2>&1
+
+# Respaldo adicional a la hora de cierre de la tornillería (18:30, lunes a sábado)
+30 18 * * 1-6 root /opt/siget/deploy/scripts/respaldo.sh >/dev/null 2>&1
+
+# Para la demostración se puede programar cada 5 minutos descomentando esta línea:
+# */5 * * * * root /opt/siget/deploy/scripts/respaldo.sh >/dev/null 2>&1

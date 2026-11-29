@@ -1,0 +1,57 @@
+# =====================================================================
+# SIGET · servicio systemd del backend Node.js
+# Ubicación en el servidor: /etc/systemd/system/siget.service
+#
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now siget
+#   sudo systemctl status siget
+#   sudo journalctl -u siget -f
+#
+# systemd arranca el backend al encender el servidor, lo reinicia si falla
+# y guarda su salida en el journal. No depende de ninguna terminal abierta.
+# =====================================================================
+[Unit]
+Description=SIGET backend (Node.js) - Tornillería El Tornillo Maestro
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=siget
+Group=siget
+WorkingDirectory=/opt/siget/backend
+# Variables de entorno y secretos (fuera del repositorio, permisos 640 root:siget).
+EnvironmentFile=/etc/siget/siget.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# --- Límites de recursos (administración de recursos del SO) ---
+MemoryMax=300M
+TasksMax=64
+LimitNOFILE=4096
+
+# --- Endurecimiento: el proceso solo puede lo mínimo indispensable ---
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+ReadOnlyPaths=/opt/siget
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=siget
+
+[Install]
+WantedBy=multi-user.target
