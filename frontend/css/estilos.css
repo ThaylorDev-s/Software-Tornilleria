@@ -241,6 +241,14 @@ input:disabled { background: var(--acero-100); color: var(--tenue); }
 .modal-cuerpo { padding: 1.25rem; }
 .modal-cuerpo > * + * { margin-top: .75rem; }
 
+/* ---------- Acceso por QR ---------- */
+.acceso-pasos { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .35rem; }
+.acceso-qrs { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: flex-end; }
+.acceso-qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; font-weight: 600; }
+.acceso-qr code { font-weight: 500; font-size: .85rem; word-break: break-all; margin-top: .2rem; }
+.qr { width: 240px; height: 240px; padding: 8px; background: #fff; border: 1px solid var(--borde); border-radius: 8px; image-rendering: pixelated; }
+.qr-chico { width: 160px; height: 160px; }
+
 /* ---------- Avisos ---------- */
 #avisos { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: .5rem; max-width: min(420px, calc(100vw - 2rem)); }
 .aviso { padding: .8rem 1rem; border-radius: 8px; background: var(--acero-900); color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 25%); border-left: 5px solid var(--verde); transition: opacity .4s, transform .4s; }
@@ -266,6 +274,7 @@ input:disabled { background: var(--acero-100); color: var(--tenue); }
   .barra { padding: 0 .8rem; }
   .marca small, .usuario-nombre { display: none; }
   .btn-salir { min-height: 38px; padding: .3rem .7rem; font-size: .85rem; }
+  .btn-celular { display: none; }
   .nav {
     position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 30;
     height: auto; flex-direction: row; justify-content: space-around; gap: 0;

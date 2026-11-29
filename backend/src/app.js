@@ -13,6 +13,7 @@ import { rutasProductosAdmin, rutasProductosLectura } from './routes/productos.j
 import { rutasMovimientos } from './routes/movimientos.js';
 import { rutasAjustes, rutasAuditorias } from './routes/auditorias.js';
 import { rutasBitacora, rutasCategorias, rutasCategoriasAdmin, rutasPanel } from './routes/panel.js';
+import { rutasAcceso } from './routes/acceso.js';
 
 const DIR_FRONTEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend');
 
@@ -95,6 +96,7 @@ export function crearApp({ pool, config }) {
 
   app.use('/api/auth', rutasAuth(pool));
   app.use('/api/panel', sesion, rutasPanel(pool));
+  app.use('/api/acceso', sesion, rutasAcceso());
   app.use('/api/categorias', sesion, rutasCategorias(pool));
   app.use('/api/categorias', sesion, soloAdmin, rutasCategoriasAdmin(pool));
   app.use('/api/productos', sesion, rutasProductosLectura(pool));

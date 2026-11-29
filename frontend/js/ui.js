@@ -108,6 +108,26 @@ export function modal(titulo, contenido, { textoBoton = 'Guardar', alEnviar, pel
   });
 }
 
+// Ventana informativa (sin formulario), con botón Cerrar.
+export function ventana(titulo, contenido) {
+  const cerrar = () => fondo.remove();
+  const caja = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': titulo },
+    h('header', { class: 'modal-cabecera' },
+      h('h2', {}, titulo),
+      h('button', { type: 'button', class: 'btn-icono', 'aria-label': 'Cerrar', onclick: cerrar }, '×')),
+    h('div', { class: 'modal-cuerpo' }, contenido),
+    h('footer', { class: 'modal-pie' }, h('button', { type: 'button', class: 'btn btn-primario', onclick: cerrar }, 'Cerrar')));
+  const fondo = h('div', { class: 'modal-fondo', onclick: (e) => { if (e.target === fondo) cerrar(); } }, caja);
+  fondo.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  document.body.append(fondo);
+  caja.querySelector('button')?.focus();
+}
+
+// Imagen a partir de un SVG generado por el servidor (como data URL: no se inserta HTML).
+export function imagenSvg(svg, alt, clase) {
+  return h('img', { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, alt, class: clase });
+}
+
 // Campo de formulario con etiqueta.
 export function campo(etiqueta, control, ayuda) {
   return h('label', { class: 'campo' },

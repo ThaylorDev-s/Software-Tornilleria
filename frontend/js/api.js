@@ -45,6 +45,7 @@ export const api = {
   yo: () => pedir('GET', '/auth/yo'),
 
   panel: () => pedir('GET', '/panel'),
+  acceso: () => pedir('GET', '/acceso'),
   categorias: () => pedir('GET', '/categorias'),
   crearCategoria: (datos) => pedir('POST', '/categorias', datos),
 

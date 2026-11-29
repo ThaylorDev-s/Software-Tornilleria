@@ -136,7 +136,7 @@ Las pruebas **borran** la base indicada, así que use una base de datos desechab
 ```bash
 TEST_DATABASE_URL=postgres://usuario:clave@127.0.0.1:5432/siget_test npm test
 ```
-Son 24 pruebas: la prueba empresarial de aceptación completa, la validación de roles, las salidas concurrentes, la inmutabilidad del historial, la conciliación de existencias, la protección CSRF y las cabeceras de seguridad.
+Son 25 pruebas: la prueba empresarial de aceptación completa, la validación de roles, las salidas concurrentes, la inmutabilidad del historial, la conciliación de existencias, el QR de acceso móvil, la protección CSRF y las cabeceras de seguridad.
 
 ## Seguridad
 

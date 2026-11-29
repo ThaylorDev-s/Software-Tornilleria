@@ -189,6 +189,8 @@ El script crea una **CA de laboratorio** (`/etc/ssl/siget/ca.crt`) que firma el 
 - **Android:** abra `http://IP/siget-ca.crt` en Chrome. Luego vaya a *Ajustes → Seguridad → Más ajustes → Cifrado y credenciales → Instalar un certificado → Certificado de CA* y elija el archivo descargado.
 - **iPhone:** descargue el archivo, instálelo en *Ajustes → Perfil descargado* y actívelo en *Ajustes → General → Información → Ajustes de confianza de certificados*.
 
+**Atajo con QR:** inicie sesión en SIGET desde el PC y pulse **▣ Celular** en la barra superior. Aparecen dos códigos QR: uno para descargar el certificado de la CA (solo la primera vez) y otro para abrir SIGET. Es el mismo mecanismo del QR del mesero en un POS.
+
 Sin instalar la CA, la aplicación igual funciona aceptando la advertencia del navegador, pero no se podrá instalar como PWA.
 
 ---

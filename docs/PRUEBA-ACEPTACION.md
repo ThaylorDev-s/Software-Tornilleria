@@ -36,7 +36,7 @@ Al ejecutar `sembrar.js`, cada referencia queda cargada con un movimiento de ENT
 | 11 | Ajuste por el administrador | Auditoría → "Ajustar" + justificación | Movimiento AJUSTE_SALIDA de 2, de 120 a 118. La diferencia pasa a "Ajustado" y conserva quién, cuándo y por qué. |
 | 12 | Reinicio de los servicios | VM: `sudo systemctl restart siget nginx postgresql` (o `sudo reboot`) | Los servicios vuelven a `active (running)` solos |
 | 13 | Verificar persistencia | Recargar SIGET | Mismas existencias (TOR-001 = 118), mismo historial y mismas diferencias |
-| 14 | Acceso móvil | Celular en la misma red → `https://IP` | Inicio de sesión, búsqueda, existencias, historial y cierre de sesión |
+| 14 | Acceso móvil | En el PC, botón **▣ Celular** → escanear el QR con el celular (misma red Wi-Fi) | Inicio de sesión, búsqueda, existencias, historial y cierre de sesión |
 | 15 | Verificar Nginx y backend | VM: `sudo bash /opt/siget/deploy/scripts/diagnostico.sh` | `nginx -t` correcto, los dos servicios activos, puertos 80/443 públicos y 3000/5432 solo locales |
 | 16 | Respaldo recuperable | VM: `sudo /opt/siget/deploy/scripts/respaldo.sh` y luego `restaurar.sh` | "Restauración de prueba OK" con los mismos conteos que producción |
 

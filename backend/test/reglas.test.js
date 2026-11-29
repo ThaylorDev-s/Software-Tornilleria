@@ -141,6 +141,16 @@ describe('Reglas de SIGET', () => {
     assert.ok(datos.indicadores.agotados >= 2, 'TOR-006 y PER-004 inician agotados');
   });
 
+  test('acceso móvil: entrega la URL del servidor y su código QR (solo con sesión)', async () => {
+    assert.equal((await anonimo.get('/api/acceso')).estado, 401);
+    const r = await operador.get('/api/acceso');
+    assert.equal(r.estado, 200);
+    assert.ok(r.datos.direcciones.length >= 1, 'al menos una dirección');
+    const [d] = r.datos.direcciones;
+    assert.match(d.url, /^http:\/\/[\d.]+:\d+\/$/, 'desde 127.0.0.1 propone la IP de la red local');
+    assert.match(d.qr, /^<svg/);
+  });
+
   test('seguridad: las escrituras exigen JSON (protección CSRF)', async () => {
     const r = await fetch(`${entorno.base}/api/auth/login`, {
       method: 'POST',

@@ -1,5 +1,5 @@
 import { api, configurarApi } from './api.js';
-import { aviso, h, limpiar, cargando } from './ui.js';
+import { aviso, h, limpiar, cargando, ventana, imagenSvg } from './ui.js';
 import { vistaLogin } from './views/login.js';
 import { vistaPanel } from './views/panel.js';
 import { vistaProductos } from './views/productos.js';
@@ -47,6 +47,34 @@ async function cerrarSesion() {
   pintar();
 }
 
+// QR para abrir SIGET desde un celular de la misma red (como el QR del mesero en un POS).
+async function abrirEnCelular() {
+  try {
+    const { direcciones, desdeLocal } = await api.acceso();
+    if (!direcciones.length) return aviso('El servidor no tiene una IP de red local.', 'error');
+    const d = direcciones[0];
+    const paso = (n, texto) => h('li', {}, h('strong', {}, `${n}. `), texto);
+    ventana('Abrir SIGET en el celular', h('div', { class: 'acceso' },
+      desdeLocal ? h('p', { class: 'nota' }, 'Está usando SIGET por "localhost"; se muestra la IP de red local del servidor.') : null,
+      h('ol', { class: 'acceso-pasos' },
+        paso(1, 'Conecte el celular a la misma red Wi-Fi que el servidor.'),
+        d.certificado ? paso(2, 'Solo la primera vez: escanee el QR del certificado e instálelo como «Certificado de CA».') : null,
+        paso(d.certificado ? 3 : 2, 'Escanee el QR de SIGET con la cámara.')),
+      h('div', { class: 'acceso-qrs' },
+        d.certificado ? h('figure', { class: 'acceso-qr' },
+          imagenSvg(d.qrCertificado, 'Código QR del certificado de la CA de laboratorio', 'qr qr-chico'),
+          h('figcaption', {}, 'Certificado (1.ª vez)', h('code', { class: 'bloque' }, d.certificado))) : null,
+        h('figure', { class: 'acceso-qr' },
+          imagenSvg(d.qr, `Código QR para abrir ${d.url}`, 'qr'),
+          h('figcaption', {}, 'Abrir SIGET', h('code', { class: 'bloque' }, d.url)))),
+      direcciones.length > 1
+        ? h('p', { class: 'nota' }, `Otras direcciones del servidor: ${direcciones.slice(1).map((x) => x.url).join(' · ')}`)
+        : null));
+  } catch (error) {
+    aviso(error.message, 'error');
+  }
+}
+
 function marco(definicion, contenido) {
   const esAdmin = estado.usuario.rol === 'ADMINISTRADOR';
   const enlaces = RUTAS.filter((r) => !r.oculta && (!r.admin || esAdmin)).map((r) => {
@@ -64,6 +92,7 @@ function marco(definicion, contenido) {
       h('div', { class: 'barra-usuario' },
         h('span', { class: 'usuario-nombre' }, estado.usuario.nombre,
           h('small', { class: `rol rol-${estado.usuario.rol.toLowerCase()}` }, estado.usuario.rol === 'ADMINISTRADOR' ? 'Administrador' : 'Operador')),
+        h('button', { class: 'btn btn-salir btn-celular', type: 'button', onclick: abrirEnCelular, title: 'Abrir SIGET en el celular con un código QR' }, '▣ Celular'),
         h('button', { class: 'btn btn-salir', type: 'button', onclick: cerrarSesion }, 'Cerrar sesión'))),
     h('nav', { class: 'nav', 'aria-label': 'Secciones' }, enlaces),
     h('main', { class: 'contenido', id: 'contenido' }, contenido));
