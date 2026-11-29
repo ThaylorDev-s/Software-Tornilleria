@@ -11,3 +11,6 @@ certs/
 *.crt
 *.log
 .DS_Store
+
+# Informe técnico (se entrega aparte, contiene datos personales)
+informe/
