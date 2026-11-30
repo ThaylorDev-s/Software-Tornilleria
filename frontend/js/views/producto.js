@@ -2,6 +2,35 @@ import { api } from '../api.js';
 import { aviso, chipAlerta, chipTipo, dinero, fecha, h, limpiar, modal, numero, signo, vacio } from '../ui.js';
 import { formularioMovimiento, formularioProducto } from './formularios.js';
 
+// Escala "redonda" para la regla: 10, 20, 50, 100, 200, 500...
+function topeRegla(valor) {
+  const base = 10 ** Math.floor(Math.log10(Math.max(valor, 10)));
+  for (const m of [1, 2, 5, 10]) if (base * m >= valor) return base * m;
+  return base * 10;
+}
+
+// Regla de existencias, como la escala de un calibrador: marcas, nivel actual y el stock mínimo.
+function regla(p) {
+  const tope = topeRegla(Math.max(p.existencia, p.stock_minimo * 2, 10));
+  const pct = (v) => `${Math.min(100, (v / tope) * 100)}%`;
+  const estado = p.existencia === 0 ? 'vacia' : p.existencia <= p.stock_minimo ? 'baja' : 'ok';
+
+  const relleno = h('span', { class: `regla-relleno regla-${estado}` });
+  relleno.style.width = pct(p.existencia);
+  const minimo = h('span', { class: 'regla-minimo' }, h('small', {}, `mín. ${numero(p.stock_minimo)}`));
+  minimo.style.left = pct(p.stock_minimo);
+  const marcas = Array.from({ length: 11 }, (_, i) => {
+    const m = h('span', { class: i % 5 === 0 ? 'regla-marca regla-marca-larga' : 'regla-marca' },
+      i % 5 === 0 ? h('small', {}, numero((tope / 10) * i)) : null);
+    m.style.left = `${i * 10}%`;
+    return m;
+  });
+
+  return h('div', { class: 'regla', role: 'img', 'aria-label': `Existencia ${numero(p.existencia)} de una escala de ${numero(tope)}; mínimo ${numero(p.stock_minimo)}` },
+    h('div', { class: 'regla-pista' }, relleno, minimo),
+    h('div', { class: 'regla-escala' }, marcas));
+}
+
 export async function vistaProducto(contenedor, { esAdmin, parametro, ir, recargar }) {
   const id = Number(parametro);
   if (!Number.isInteger(id)) return ir('inventario');
@@ -31,9 +60,11 @@ export async function vistaProducto(contenedor, { esAdmin, parametro, ir, recarg
         p.activo ? h('button', { class: 'btn btn-salida', type: 'button', onclick: () => mover('SALIDA'), disabled: p.existencia === 0 }, '− Salida') : null)),
 
     h('section', { class: 'existencia-grande' },
-      h('span', {}, 'Existencia actual'),
-      h('strong', {}, numero(p.existencia)),
-      h('small', {}, `${p.unidad_medida.toLowerCase()} · mínimo ${numero(p.stock_minimo)}`)),
+      h('div', { class: 'existencia-cifra' },
+        h('span', {}, 'Existencia actual'),
+        h('strong', {}, numero(p.existencia)),
+        h('small', {}, `${p.unidad_medida.toLowerCase()} · mínimo ${numero(p.stock_minimo)}`)),
+      regla(p)),
 
     h('section', { class: 'tarjeta' },
       h('h2', {}, 'Ficha de la referencia'),
