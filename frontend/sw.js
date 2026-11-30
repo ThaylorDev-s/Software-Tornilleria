@@ -3,7 +3,7 @@
 //  * Interfaz (HTML, CSS, JS, íconos): se guarda en caché para abrir rápido y funcionar como app.
 //  * API (/api/...): SIEMPRE va a la red y NUNCA se guarda en caché. El inventario debe ser el
 //    dato real de la base de datos; mostrar existencias viejas sería un error de negocio.
-const VERSION = 'siget-v3';
+const VERSION = 'siget-v4';
 const INTERFAZ = [
   '/',
   '/index.html',
@@ -22,6 +22,7 @@ const INTERFAZ = [
   '/js/views/usuarios.js',
   '/js/views/bitacora.js',
   '/icons/icono.svg',
+  '/icons/icono-96.png',
   '/icons/icono-192.png',
   '/icons/icono-512.png',
 ];

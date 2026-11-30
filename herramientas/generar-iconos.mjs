@@ -96,6 +96,7 @@ function png(tamano, opciones) {
   ]);
 }
 
+fs.writeFileSync(path.join(DESTINO, 'icono-96.png'), png(96, { escala: 1, redondeo: true }));
 fs.writeFileSync(path.join(DESTINO, 'icono-192.png'), png(192, { escala: 1, redondeo: true }));
 fs.writeFileSync(path.join(DESTINO, 'icono-512.png'), png(512, { escala: 1, redondeo: true }));
 // Maskable: fondo completo y la tuerca dentro de la zona segura (80 %).
