@@ -34,8 +34,9 @@ export function vistaLogin({ alEntrar }) {
 
   return h('div', { class: 'login' },
     h('section', { class: 'login-tarjeta' },
+      h('div', { class: 'franja-precaucion', 'aria-hidden': 'true' }),
       h('div', { class: 'login-marca' },
-        h('img', { src: '/icons/icono.svg', alt: '', width: 56, height: 56 }),
+        h('span', { class: 'logo-placa logo-grande' }, h('img', { src: '/icons/icono.svg', alt: '', width: 40, height: 40 })),
         h('div', {},
           h('h1', {}, 'SIGET'),
           h('p', {}, 'Sistema Integral de Gestión de Existencias y Trazabilidad'))),

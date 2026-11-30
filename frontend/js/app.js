@@ -1,5 +1,5 @@
 import { api, configurarApi } from './api.js';
-import { aviso, h, limpiar, cargando, ventana, imagenSvg } from './ui.js';
+import { aviso, h, limpiar, cargando, ventana, imagenSvg, icono } from './ui.js';
 import { vistaLogin } from './views/login.js';
 import { vistaPanel } from './views/panel.js';
 import { vistaProductos } from './views/productos.js';
@@ -14,13 +14,13 @@ const estado = { usuario: null };
 
 // Rutas: #/ruta/parametro. "admin" = visible solo para ADMINISTRADOR.
 const RUTAS = [
-  { ruta: 'panel', titulo: 'Panel', icono: '▦', vista: vistaPanel },
-  { ruta: 'inventario', titulo: 'Inventario', icono: '⚙', vista: vistaProductos },
+  { ruta: 'panel', titulo: 'Panel', icono: 'panel', vista: vistaPanel },
+  { ruta: 'inventario', titulo: 'Inventario', icono: 'inventario', vista: vistaProductos },
   { ruta: 'producto', titulo: 'Producto', vista: vistaProducto, oculta: true },
-  { ruta: 'movimientos', titulo: 'Movimientos', icono: '⇅', vista: vistaMovimientos },
-  { ruta: 'auditoria', titulo: 'Auditoría', icono: '✓', vista: vistaAuditorias },
-  { ruta: 'usuarios', titulo: 'Usuarios', icono: '☺', vista: vistaUsuarios, admin: true },
-  { ruta: 'bitacora', titulo: 'Bitácora', icono: '≡', vista: vistaBitacora, admin: true },
+  { ruta: 'movimientos', titulo: 'Movimientos', icono: 'movimientos', vista: vistaMovimientos },
+  { ruta: 'auditoria', titulo: 'Auditoría', icono: 'auditoria', vista: vistaAuditorias },
+  { ruta: 'usuarios', titulo: 'Usuarios', icono: 'usuarios', vista: vistaUsuarios, admin: true },
+  { ruta: 'bitacora', titulo: 'Bitácora', icono: 'bitacora', vista: vistaBitacora, admin: true },
 ];
 
 export function ir(ruta) {
@@ -75,25 +75,30 @@ async function abrirEnCelular() {
   }
 }
 
+function iniciales(nombre) {
+  return nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
+}
+
 function marco(definicion, contenido) {
   const esAdmin = estado.usuario.rol === 'ADMINISTRADOR';
   const enlaces = RUTAS.filter((r) => !r.oculta && (!r.admin || esAdmin)).map((r) => {
     const activa = definicion.ruta === r.ruta || (definicion.ruta === 'producto' && r.ruta === 'inventario');
     return h('a', { href: `#/${r.ruta}`, class: activa ? 'nav-enlace activo' : 'nav-enlace', 'aria-current': activa ? 'page' : null },
-      h('span', { class: 'nav-icono', 'aria-hidden': 'true' }, r.icono),
+      icono(r.icono, 'nav-icono'),
       h('span', { class: 'nav-texto' }, r.titulo));
   });
 
   return h('div', { class: 'marco' },
     h('header', { class: 'barra' },
       h('a', { href: '#/panel', class: 'marca' },
-        h('img', { src: '/icons/icono.svg', alt: '', width: 28, height: 28 }),
-        h('span', {}, h('strong', {}, 'SIGET'), h('small', {}, 'El Tornillo Maestro'))),
+        h('span', { class: 'logo-placa' }, h('img', { src: '/icons/icono.svg', alt: '', width: 26, height: 26 })),
+        h('span', { class: 'marca-texto' }, h('strong', {}, 'SIGET'), h('small', {}, 'El Tornillo Maestro'))),
       h('div', { class: 'barra-usuario' },
+        h('span', { class: 'avatar', 'aria-hidden': 'true' }, iniciales(estado.usuario.nombre)),
         h('span', { class: 'usuario-nombre' }, estado.usuario.nombre,
           h('small', { class: `rol rol-${estado.usuario.rol.toLowerCase()}` }, estado.usuario.rol === 'ADMINISTRADOR' ? 'Administrador' : 'Operador')),
-        h('button', { class: 'btn btn-salir btn-celular', type: 'button', onclick: abrirEnCelular, title: 'Abrir SIGET en el celular con un código QR' }, '▣ Celular'),
-        h('button', { class: 'btn btn-salir', type: 'button', onclick: cerrarSesion }, 'Cerrar sesión'))),
+        h('button', { class: 'btn btn-vidrio btn-celular', type: 'button', onclick: abrirEnCelular, title: 'Abrir SIGET en el celular con un código QR' }, icono('celular'), h('span', {}, 'Celular')),
+        h('button', { class: 'btn btn-vidrio btn-salir', type: 'button', onclick: cerrarSesion, title: 'Cerrar sesión' }, icono('salir'), h('span', { class: 'btn-salir-texto' }, 'Salir')))),
     h('nav', { class: 'nav', 'aria-label': 'Secciones' }, enlaces),
     h('main', { class: 'contenido', id: 'contenido' }, contenido));
 }
