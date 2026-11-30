@@ -191,6 +191,10 @@ El script crea una **CA de laboratorio** (`/etc/ssl/siget/ca.crt`) que firma el 
 
 **Atajo con QR:** inicie sesión en SIGET desde el PC y pulse **▣ Celular** en la barra superior. Aparecen dos códigos QR: uno para descargar el certificado de la CA (solo la primera vez) y otro para abrir SIGET. Es el mismo mecanismo del QR del mesero en un POS.
 
+### Si la VM se congela (Windows con Hyper-V)
+
+Si la consola muestra «soft lockup – CPU stuck» y `VBox.log` dice «fall back to NEM», Windows tiene activo su hipervisor (WSL2, Docker o Integridad de memoria) y VirtualBox no puede usar AMD-V/VT-x. Desactive la Integridad de memoria (Seguridad de Windows → Seguridad del dispositivo → Aislamiento del núcleo), ejecute en una terminal de administrador `bcdedit /set hypervisorlaunchtype off` y reinicie. Para revertirlo: `bcdedit /set hypervisorlaunchtype auto`.
+
 Sin instalar la CA, la aplicación igual funciona aceptando la advertencia del navegador, pero no se podrá instalar como PWA.
 
 ---
@@ -270,18 +274,10 @@ sudo systemctl restart siget
 
 ## Reiniciar los datos antes de la sustentación
 
-Antes de la demostración conviene partir del inventario inicial limpio:
+Antes de la demostración conviene partir del inventario inicial limpio. El script hace un respaldo, recrea la base, pide las contraseñas de `admin` y `operador` y carga el catálogo:
 
 ```bash
-sudo /opt/siget/deploy/scripts/respaldo.sh          # por si acaso
-sudo systemctl stop siget
-sudo -u postgres dropdb siget
-sudo -u postgres createdb --owner=siget_app --encoding=UTF8 --template=template0 siget
-siget_cmd node src/cli/migrar.js
-siget_cmd node src/cli/crear-usuario.js --usuario admin --nombre \"Administrador General\" --rol ADMINISTRADOR
-siget_cmd node src/cli/crear-usuario.js --usuario operador --nombre \"Operador de Bodega\" --rol OPERADOR
-siget_cmd node src/cli/sembrar.js --responsable admin
-sudo systemctl start siget
+sudo /opt/siget/deploy/scripts/reiniciar-datos.sh
 ```
 
 ---
