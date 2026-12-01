@@ -1,0 +1,17 @@
+# =====================================================================
+# SIGET · ajusta el certificado TLS a la IP actual en cada arranque
+# Ubicación: /etc/systemd/system/siget-certificado.service
+#   sudo systemctl daemon-reload && sudo systemctl enable siget-certificado
+# =====================================================================
+[Unit]
+Description=SIGET - certificado TLS acorde a la IP actual
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/siget/deploy/scripts/ajustar-certificado-ip.sh
+StandardOutput=journal
+
+[Install]
+WantedBy=multi-user.target
